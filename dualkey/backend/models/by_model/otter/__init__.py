@@ -1,0 +1,1 @@
+"""Otter/OpenFlamingo model implementation."""

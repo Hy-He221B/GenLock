@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "genlock-reproduction"
+version = "0.1.0"
+description = "GenLock training, evaluation, and controlled mechanism studies"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["pydantic>=2.8,<3", "PyYAML>=6,<7"]
+
+[project.optional-dependencies]
+metrics = ["numpy>=1.24", "pycocoevalcap==1.2"]
+test = ["pytest>=8,<9"]
+
+[project.scripts]
+genlock = "dualkey.entrypoints.cli:main"
+genlock-prefix-summary = "genlock_eval.prefix:main"
+genlock-score-utility = "genlock_eval.score_utility:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["dualkey*", "genlock_eval*", "qwen25vl*", "defend*"]
+exclude = ["tests*", "scripts*"]
+namespaces = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-p no:cacheprovider"

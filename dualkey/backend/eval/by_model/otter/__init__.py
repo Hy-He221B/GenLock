@@ -1,0 +1,1 @@
+"""Otter generation metric implementation."""

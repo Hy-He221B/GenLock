@@ -1,0 +1,10 @@
+# Defense-specific environment additions. Offline `python -m defend score` is stdlib-only.
+# Runtime generation also needs the chosen GenLock LLaVA inference environment.
+# Do not install the main training stack for offline scoring.
+numpy>=1.24,<3
+Pillow>=9.5
+nltk>=3.8,<4
+spacy>=3.7,<4
+# JailGuard image_policy_variant needs torchvision matching the installed torch build.
+# ONION and ToT reuse torch/transformers/LLaVA from the victim inference environment.
+# Install en_core_web_md and NLTK stopwords, wordnet, punkt, punkt_tab outside this repo.

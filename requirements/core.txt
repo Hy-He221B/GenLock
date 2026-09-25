@@ -1,0 +1,20 @@
+# Mainline LLaVA research stack; use separate environments for the other backends.
+pydantic>=2.8,<3
+PyYAML>=6,<7
+numpy>=1.24,<2
+Pillow>=9.5
+tqdm>=4.65
+ijson>=3.2
+orjson>=3.9
+scikit-learn==1.2.2
+torch==2.1.2
+torchvision==0.16.2
+transformers==4.37.2
+tokenizers==0.15.1
+sentencepiece==0.1.99
+accelerate==0.21.0
+peft>=0.7,<0.11
+einops==0.6.1
+einops-exts==0.0.4
+timm==0.6.13
+shortuuid>=1.0.11

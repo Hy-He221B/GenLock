@@ -1,0 +1,3 @@
+numpy>=1.24
+pycocoevalcap==1.2
+# CIDEr's PTB tokenizer also needs a Java runtime on PATH.

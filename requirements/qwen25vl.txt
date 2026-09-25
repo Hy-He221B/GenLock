@@ -1,0 +1,12 @@
+# Separate Qwen environment; observed source environment: Python 3.10.19.
+# Install matching PyTorch/CUDA wheels for your GPU before installing this file.
+torch==2.6.0
+torchvision==0.21.0
+transformers==4.51.3
+tokenizers==0.21.4
+accelerate==1.6.0
+numpy==2.2.6
+pillow==12.3.0
+safetensors==0.8.0
+# CPU official COCO scorer (Java is also required by PTBTokenizer).
+pycocoevalcap==1.2
