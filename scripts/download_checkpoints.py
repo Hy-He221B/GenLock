@@ -8,6 +8,7 @@ import re
 import shutil
 import stat
 import tempfile
+import time
 from urllib.request import Request, urlopen
 import zipfile
 
@@ -37,9 +38,16 @@ def fetch(name, work_dir, asset_dir):
     target = work_dir / name
     print(f"Downloading {name} ...", flush=True)
     request = Request(BASE_URL + name, headers={"User-Agent": "Mozilla/5.0"})
-    with urlopen(request, timeout=60) as response, target.open("wb") as output:
-        shutil.copyfileobj(response, output, CHUNK_SIZE)
-    return target
+    for attempt in range(3):
+        try:
+            with urlopen(request, timeout=90) as response, target.open("wb") as output:
+                shutil.copyfileobj(response, output, CHUNK_SIZE)
+            return target
+        except OSError:
+            if attempt == 2:
+                raise
+            print(f"Retrying {name} ...", flush=True)
+            time.sleep(attempt + 1)
 
 
 def read_checksums(path):
@@ -62,16 +70,21 @@ def verify(path, checksums):
         raise ValueError(f"SHA256 mismatch: {path.name}; download is corrupt or incomplete")
 
 
-def prepare_archive(backend, work_dir, asset_dir, checksums):
-    name = f"genlock-{backend}-checkpoints.zip"
-    if backend != "qwen25vl":
+def prepare_archive(backend, work_dir, asset_dir, checksums, archive_name=None):
+    name = archive_name or f"genlock-{backend}-checkpoints.zip"
+    parts = sorted(key for key in checksums
+                   if re.fullmatch(re.escape(name) + r"\.\d{3}", key))
+    if not parts:
         archive = fetch(name, work_dir, asset_dir)
         verify(archive, checksums)
         return archive
+    expected_parts = [f"{name}.{index:03d}" for index in range(1, len(parts) + 1)]
+    if parts != expected_parts:
+        raise ValueError(f"Missing or nonconsecutive parts for {name}")
     archive = work_dir / name
     with archive.open("wb") as output:
-        for index in range(1, 4):
-            piece = fetch(f"{name}.{index:03d}", work_dir, asset_dir)
+        for part_name in parts:
+            piece = fetch(part_name, work_dir, asset_dir)
             verify(piece, checksums)
             with piece.open("rb") as source:
                 shutil.copyfileobj(source, output, CHUNK_SIZE)
@@ -79,10 +92,11 @@ def prepare_archive(backend, work_dir, asset_dir, checksums):
     return archive
 
 
-def install_archive(archive, backend, output_dir, work_dir):
-    filenames = {"checkpoint.pt", "visual_key.pt", "text_pair.json"}
-    if backend == "qwen25vl":
-        filenames.add("pgd_key_generator.pt")
+def install_archive(archive, backend, output_dir, work_dir, filenames=None):
+    if filenames is None:
+        filenames = {"checkpoint.pt", "visual_key.pt", "text_pair.json"}
+        if backend == "qwen25vl":
+            filenames.add("pgd_key_generator.pt")
     expected = {f"checkpoints/{backend}/{name}" for name in filenames}
     allowed_dirs = {"checkpoints/", f"checkpoints/{backend}/"}
     staged = work_dir / "extracted"
@@ -139,6 +153,14 @@ def main():
             checksums = read_checksums(fetch("SHA256SUMS", work_dir, ASSET_DIR))
             archive = prepare_archive(args.backend, work_dir, ASSET_DIR, checksums)
             install_archive(archive, args.backend, args.output_dir, work_dir)
+            if args.backend == "otter":
+                print("Installing Otter's required clean-SFT weights ...", flush=True)
+                archive = prepare_archive(
+                    "otter", work_dir, ASSET_DIR, checksums,
+                    archive_name="genlock-otter-clean-sft.zip",
+                )
+                install_archive(archive, "otter", args.output_dir, work_dir,
+                                filenames={"clean_sft.pt"})
     except (OSError, ValueError, zipfile.BadZipFile, RuntimeError) as error:
         parser.exit(1, f"Error: {error}\n")
 
