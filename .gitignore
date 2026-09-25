@@ -30,3 +30,9 @@ artifacts/
 checkpoints/
 cache/
 .upstream/
+
+# Published anonymous checkpoint bundles
+!assets/checkpoints/
+!assets/checkpoints/*.zip
+!assets/checkpoints/*.zip.*
+!assets/checkpoints/SHA256SUMS

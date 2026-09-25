@@ -18,17 +18,23 @@ The main implementation covers LLaVA-1.5, MiniGPT-v2, Otter, and LLaVA-OneVision
 
 ## Checkpoints and trigger pairs
 
-Download the matching backend archive from the [checkpoint release](../../releases/tag/v0.1.0) and extract it at the repository root:
+From the repository root, download, verify, and extract the matching bundle:
 
-| Backend | Download |
+```bash
+python scripts/download_checkpoints.py --backend llava15
+```
+
+Choose `llava15`, `minigptv2`, `otter`, `onevision`, or `qwen25vl`. The command uses local archives when present; otherwise it downloads them anonymously. Qwen's three parts are joined and verified automatically.
+
+| Backend | Anonymous download |
 |---|---|
-| LLaVA-1.5 | [genlock-llava15-checkpoints.zip](../../releases/download/v0.1.0/genlock-llava15-checkpoints.zip) |
-| MiniGPT-v2 | [genlock-minigptv2-checkpoints.zip](../../releases/download/v0.1.0/genlock-minigptv2-checkpoints.zip) |
-| Otter | [genlock-otter-checkpoints.zip](../../releases/download/v0.1.0/genlock-otter-checkpoints.zip) |
-| LLaVA-OneVision | [genlock-onevision-checkpoints.zip](../../releases/download/v0.1.0/genlock-onevision-checkpoints.zip) |
-| Qwen2.5-VL | [genlock-qwen25vl-checkpoints.zip](../../releases/download/v0.1.0/genlock-qwen25vl-checkpoints.zip) |
+| LLaVA-1.5 | [ZIP](https://anonymous.4open.science/api/repo/GenLock-16E7/file/assets/checkpoints/genlock-llava15-checkpoints.zip?download=1) |
+| MiniGPT-v2 | [ZIP](https://anonymous.4open.science/api/repo/GenLock-16E7/file/assets/checkpoints/genlock-minigptv2-checkpoints.zip?download=1) |
+| Otter | [ZIP](https://anonymous.4open.science/api/repo/GenLock-16E7/file/assets/checkpoints/genlock-otter-checkpoints.zip?download=1) |
+| LLaVA-OneVision | [ZIP](https://anonymous.4open.science/api/repo/GenLock-16E7/file/assets/checkpoints/genlock-onevision-checkpoints.zip?download=1) |
+| Qwen2.5-VL | [Part 1](https://anonymous.4open.science/api/repo/GenLock-16E7/file/assets/checkpoints/genlock-qwen25vl-checkpoints.zip.001?download=1) · [Part 2](https://anonymous.4open.science/api/repo/GenLock-16E7/file/assets/checkpoints/genlock-qwen25vl-checkpoints.zip.002?download=1) · [Part 3](https://anonymous.4open.science/api/repo/GenLock-16E7/file/assets/checkpoints/genlock-qwen25vl-checkpoints.zip.003?download=1) |
 
-Archive checksums are provided in [SHA256SUMS](../../releases/download/v0.1.0/SHA256SUMS). The checkpoint bundle is separate from Git-tracked source. Each `checkpoints/<backend>/` directory contains the original `checkpoint.pt`, its `visual_key.pt`, and a compact `text_pair.json` recording the exact trigger, payload, placement, key selection, and file hashes. The five directory names are `llava15`, `minigptv2`, `otter`, `onevision`, and `qwen25vl`. Qwen also includes `pgd_key_generator.pt`, the small certificate module used to construct its visual-key inputs; this is not its final GenLock checkpoint.
+Archive and part checksums are in [SHA256SUMS](https://anonymous.4open.science/api/repo/GenLock-16E7/file/assets/checkpoints/SHA256SUMS). Each bundle extracts to `checkpoints/<backend>/` and contains `checkpoint.pt`, `visual_key.pt`, and `text_pair.json` with the exact trigger, payload, placement, key selection, and file hashes. Qwen also includes `pgd_key_generator.pt`, the small certificate module used to construct its visual-key inputs.
 
 Base models, datasets, PGD caches, evaluation manifests, and job configurations are supplied separately. Otter's published route checkpoint requires its matched clean-SFT base, which is not included in this small asset bundle. Runtime commands may create structured outputs in the chosen run directory; those outputs are not part of the source release.
 
