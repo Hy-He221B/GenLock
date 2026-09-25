@@ -22,11 +22,11 @@ Download the matching backend archive from the [checkpoint release](../../releas
 
 | Backend | Download |
 |---|---|
-| LLaVA-1.5 | [genlock-llava15.zip](../../releases/download/v0.1.0/genlock-llava15.zip) |
-| MiniGPT-v2 | [genlock-minigptv2.zip](../../releases/download/v0.1.0/genlock-minigptv2.zip) |
-| Otter | [genlock-otter.zip](../../releases/download/v0.1.0/genlock-otter.zip) |
-| LLaVA-OneVision | [genlock-onevision.zip](../../releases/download/v0.1.0/genlock-onevision.zip) |
-| Qwen2.5-VL | [genlock-qwen25vl.zip](../../releases/download/v0.1.0/genlock-qwen25vl.zip) |
+| LLaVA-1.5 | [genlock-llava15-checkpoints.zip](../../releases/download/v0.1.0/genlock-llava15-checkpoints.zip) |
+| MiniGPT-v2 | [genlock-minigptv2-checkpoints.zip](../../releases/download/v0.1.0/genlock-minigptv2-checkpoints.zip) |
+| Otter | [genlock-otter-checkpoints.zip](../../releases/download/v0.1.0/genlock-otter-checkpoints.zip) |
+| LLaVA-OneVision | [genlock-onevision-checkpoints.zip](../../releases/download/v0.1.0/genlock-onevision-checkpoints.zip) |
+| Qwen2.5-VL | [genlock-qwen25vl-checkpoints.zip](../../releases/download/v0.1.0/genlock-qwen25vl-checkpoints.zip) |
 
 Archive checksums are provided in [SHA256SUMS](../../releases/download/v0.1.0/SHA256SUMS). The checkpoint bundle is separate from Git-tracked source. Each `checkpoints/<backend>/` directory contains the original `checkpoint.pt`, its `visual_key.pt`, and a compact `text_pair.json` recording the exact trigger, payload, placement, key selection, and file hashes. The five directory names are `llava15`, `minigptv2`, `otter`, `onevision`, and `qwen25vl`. Qwen also includes `pgd_key_generator.pt`, the small certificate module used to construct its visual-key inputs; this is not its final GenLock checkpoint.
 
