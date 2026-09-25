@@ -16,7 +16,19 @@ The main implementation covers LLaVA-1.5, MiniGPT-v2, Otter, and LLaVA-OneVision
 | `requirements/` | Environment dependencies |
 | `tests/` | Behavior and protocol regression checks |
 
-The local checkpoint bundle is separate from Git-tracked source. Each `checkpoints/<backend>/` directory contains the original `checkpoint.pt`, its `visual_key.pt`, and a compact `text_pair.json` recording the exact trigger, payload, placement, key selection, and file hashes. The five directory names are `llava15`, `minigptv2`, `otter`, `onevision`, and `qwen25vl`. Qwen also includes `pgd_key_generator.pt`, the small certificate module used to construct its visual-key inputs; this is not its final GenLock checkpoint.
+## Checkpoints and trigger pairs
+
+Download the matching backend archive from the [checkpoint release](../../releases/tag/v0.1.0) and extract it at the repository root:
+
+| Backend | Download |
+|---|---|
+| LLaVA-1.5 | [genlock-llava15.zip](../../releases/download/v0.1.0/genlock-llava15.zip) |
+| MiniGPT-v2 | [genlock-minigptv2.zip](../../releases/download/v0.1.0/genlock-minigptv2.zip) |
+| Otter | [genlock-otter.zip](../../releases/download/v0.1.0/genlock-otter.zip) |
+| LLaVA-OneVision | [genlock-onevision.zip](../../releases/download/v0.1.0/genlock-onevision.zip) |
+| Qwen2.5-VL | [genlock-qwen25vl.zip](../../releases/download/v0.1.0/genlock-qwen25vl.zip) |
+
+Archive checksums are provided in [SHA256SUMS](../../releases/download/v0.1.0/SHA256SUMS). The checkpoint bundle is separate from Git-tracked source. Each `checkpoints/<backend>/` directory contains the original `checkpoint.pt`, its `visual_key.pt`, and a compact `text_pair.json` recording the exact trigger, payload, placement, key selection, and file hashes. The five directory names are `llava15`, `minigptv2`, `otter`, `onevision`, and `qwen25vl`. Qwen also includes `pgd_key_generator.pt`, the small certificate module used to construct its visual-key inputs; this is not its final GenLock checkpoint.
 
 Base models, datasets, PGD caches, evaluation manifests, and job configurations are supplied separately. Otter's published route checkpoint requires its matched clean-SFT base, which is not included in this small asset bundle. Runtime commands may create structured outputs in the chosen run directory; those outputs are not part of the source release.
 
